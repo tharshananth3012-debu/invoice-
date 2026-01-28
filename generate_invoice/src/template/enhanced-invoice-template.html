@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Invoice</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 5px;
+      font-size: 12px;
+      color: #000;
+    }
+    .invoice-box {
+      width: 100%;
+      border: 1px solid #ddd;
+      padding: 5px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      text-decoration: underline;
+    }
+    .header, .footer {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .header td {
+      vertical-align: top;
+    }
+    .info-table {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .info-table td {
+      padding: 5px;
+    }
+    .details {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    .details th, .details td {
+      border: 1px solid #000;
+      padding: 8px;
+      text-align: center;
+    }
+    .bank-details, .payment-terms {
+      margin-top: 20px;
+    }
+    .signature {
+      margin-top: 50px;
+      text-align: right;
+    }
+    .bold { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="invoice-box">
+    <h2>Invoice</h2>
+
+    <table class="header">
+      <tr>
+        <td>
+          <b>Invoice #:</b> {{invoice_no}}<br>
+          <b>Date:</b> {{invoice_date}}<br>
+          <b>Due Date:</b> {{due_date}}
+        </td>
+        <td style="text-align:right;">
+          <b>Place of supply:</b> {{place_of_supply}}
+        </td>
+      </tr>
+    </table>
+
+    <table class="info-table">
+      <tr>
+        <td width="50%">
+          <b>Supplier</b><br>
+          {{supplier_name}}<br>
+          {{supplier_address}}<br>
+          GSTIN {{supplier_gstin}}
+        </td>
+        <td width="50%">
+          <b>Bill To</b><br>
+          {{customer_name}}<br>
+          {{customer_address}}<br>
+          GST No {{customer_gst}}<br>
+          PAN No {{customer_pan}}
+        </td>
+      </tr>
+    </table>
+
+    <table class="details">
+      <tr>
+        <th>#</th>
+        <th>Item & Description</th>
+        <th>Qty</th>
+        <th>Rate</th>
+        <th>CGST %</th>
+        <th>CGST Amt</th>
+        <th>SGST %</th>
+        <th>SGST Amt</th>
+        <th>Amount</th>
+      </tr>
+      {{#each items}}
+      <tr>
+        <td>{{index}}</td>
+        <td style="text-align:left;">
+          <b>BAI ID:</b> {{bai_id}}<br>
+          <b>Hospital patient ID:</b> {{patient_id}}<br>
+          <b>Hospital package name:</b> {{package_name}}<br>
+          <b>BAI Offering name:</b> {{offering_name}}<br>
+          <b>Date of scan:</b> {{date_scan}}<br>
+          <b>Date received:</b> {{date_received}}<br>
+          <b>Date sent:</b> {{date_sent}}
+        </td>
+        <td>{{qty}}</td>
+        <td>{{rate}}</td>
+        <td>{{cgst_percent}}</td>
+        <td>{{cgst_amount}}</td>
+        <td>{{sgst_percent}}</td>
+        <td>{{sgst_amount}}</td>
+        <td>{{amount}}</td>
+      </tr>
+      {{/each}}
+    </table>
+
+    <p><b>Total In Words:</b> {{total_in_words}}</p>
+
+    <div class="bank-details">
+      <b>{{supplier_name}}</b><br>
+      Bank Name: {{bank_name}}<br>
+      IFSC code: {{ifsc_code}}<br>
+      MICR code: {{micr_code}}<br>
+      Account Number: {{account_number}}<br>
+      Branch Address: {{branch_address}}
+    </div>
+
+    <div class="payment-terms">
+      <h4>Payment Terms</h4>
+      <ol>
+        <li>{{payment_term_1}}</li>
+        <li>{{payment_term_2}}</li>
+        <li>{{payment_term_3}}</li>
+      </ol>
+    </div>
+
+    <div class="signature">
+      <p>Authorized Signature</p>
+      <p><b>{{supplier_name}}</b></p>
+    </div>
+  </div>
+</body>
+</html>
